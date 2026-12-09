@@ -1,7 +1,7 @@
 resource "aws_instance" "django" {
   ami                         = data.aws_ami.ubuntu_EU-CENTRAL-1.id
   instance_type               = var.instance_type
-  subnet_id                   = local.public_subnet_ids[0]
+  subnet_id                   = var.subnet_id
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.ec2.name
   vpc_security_group_ids      = [aws_security_group.django.id]
@@ -18,7 +18,7 @@ resource "aws_instance" "django" {
 resource "aws_instance" "postgres" {
   ami                         = data.aws_ami.ubuntu_EU-CENTRAL-1.id
   instance_type               = var.instance_type
-  subnet_id                   = local.public_subnet_ids[0]
+  subnet_id                   = var.subnet_id
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.ec2.name
   vpc_security_group_ids      = [aws_security_group.postgres.id]
@@ -36,7 +36,7 @@ resource "aws_ebs_volume" "postgres_data" {
   type              = "gp3"
   encrypted         = true
   size              = var.postgres_ebs_size
-  availability_zone = local.public_subnet_azs[0]
+  availability_zone = var.subnet_az
 }
 
 resource "aws_volume_attachment" "postgres" {

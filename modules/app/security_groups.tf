@@ -2,7 +2,7 @@
 resource "aws_security_group" "django" {
   name        = "django"
   description = "Allow all "
-  vpc_id      = local.vpc_id
+  vpc_id      = var.vpc_id
 }
 
 resource "aws_vpc_security_group_ingress_rule" "allow_all" {
@@ -22,7 +22,7 @@ resource "aws_vpc_security_group_egress_rule" "django" {
 resource "aws_security_group" "postgres" {
   name        = "postgres"
   description = "postgress allow inbound only 5432 from django sg and allow inbound 22 from admin ip // outbound allow all"
-  vpc_id      = local.vpc_id
+  vpc_id      = var.vpc_id
 }
 
 resource "aws_vpc_security_group_ingress_rule" "postgres_db" {
@@ -32,7 +32,6 @@ resource "aws_vpc_security_group_ingress_rule" "postgres_db" {
   ip_protocol                  = "tcp"
   to_port                      = 5432
 }
-
 
 resource "aws_vpc_security_group_ingress_rule" "postgres_ssh" {
   security_group_id = aws_security_group.postgres.id

@@ -1,5 +1,5 @@
 resource "aws_vpc" "main" {
-  enable_dns_support = true
+  enable_dns_support   = true
   enable_dns_hostnames = true
   cidr_block           = var.cidr
   tags = {
@@ -40,7 +40,7 @@ resource "aws_route_table" "public" {
 
 
 resource "aws_route_table_association" "public" {
-  for_each    = aws_subnet.public
+  for_each       = aws_subnet.public
   subnet_id      = each.value.id
   route_table_id = aws_route_table.public.id
 
@@ -49,6 +49,6 @@ resource "aws_route_table_association" "public" {
 #======================================
 
 locals {
-  public_subnet_ids  = values(aws_subnet.public)[*].id
-  }
+  public_subnet_ids = values(aws_subnet.public)[*].id
+}
 
